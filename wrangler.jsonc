@@ -5,6 +5,8 @@
   "compatibility_date": "2026-11-01",
   // worker.js only sees .unityweb/.br/.gz files, to send packed Unity files with Content-Encoding.
   "main": "worker.js",
+  // also on chalkbored-lessons.guernica4u.workers.dev: school filters block .win, so school pages load lessons from there
+  "workers_dev": true,
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
