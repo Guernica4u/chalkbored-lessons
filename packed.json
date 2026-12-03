@@ -129,5 +129,7 @@
  "/LESSONS/Unit-254/game/Build/winterfalling_prifeoflife_4.wasm.code.unityweb": "br",
  "/LESSONS/Unit-254/game/Build/winterfalling_prifeoflife_4.wasm.framework.unityweb": "br",
  "/LESSONS/Unit-270/Build/ULTRAWEB 1.7a.framework.js.unityweb": "gzip",
- "/LESSONS/Unit-270/Build/ULTRAWEB 1.7a.wasm.unityweb": "gzip"
+ "/LESSONS/Unit-270/Build/ULTRAWEB 1.7a.wasm.unityweb": "gzip",
+ "/LESSONS/Unit-271/Build/DELTATRAVELER.framework.js.unityweb": "br",
+ "/LESSONS/Unit-271/Build/DELTATRAVELER.wasm.unityweb": "br"
 }
