@@ -3,9 +3,9 @@
 // page sets its options object.
 (function () {
   try { if (localStorage.getItem('cb-backup-relay') !== '1') return; } catch (e) { return; }
-  // chalkbored.win is blocked at school, so other copies use the workers.dev address
-  // lessons now load from games.chalkbored.win, which has no relay; the relay lives on the main site
-  var own = location.hostname === 'games.chalkbored.win' ? 'chalkbored.win'
+  // some school filters stop .win, so other copies use the workers.dev address
+  // the lessons hosts (games./lessons.chalkbored.win) have no relay; the relay lives on the main site
+  var own = /^(games|lessons)\.chalkbored\.win$/.test(location.hostname) ? 'chalkbored.win'
     : /(^|\.)chalkbored\.win$|^chalkbored\.guernica4u\.workers\.dev$/.test(location.hostname)
     ? location.host : 'chalkbored.guernica4u.workers.dev';
   var relays = [
