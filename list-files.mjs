@@ -1,13 +1,18 @@
 // Writes files.json: every lesson file with its size, for the offline download script.
 // Run before each deploy:  node list-files.mjs && npx wrangler deploy
-import { closeSync, openSync, readdirSync, readSync, statSync, writeFileSync } from 'node:fs';
+import { closeSync, openSync, readdirSync, readFileSync, readSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
+// folders .assetsignore keeps off the host ("LESSONS/Unit-*/" lines; "!LESSONS/Unit-001/" brings one back)
+const rules = readFileSync('.assetsignore', 'utf8').split(/\r?\n/).map((l) => l.trim())
+  .filter((l) => /^!?LESSONS\/.+\/$/.test(l))
+  .map((l) => ({ keep: l[0] === '!', re: new RegExp('^' + l.replace(/^!/, '').slice(0, -1).replace(/\./g, '\\.').replace(/\*/g, '[^/]*') + '$') }));
+const offHost = (dir) => rules.reduce((off, r) => (r.re.test(dir) ? !r.keep : off), false);
 const files = [];
 (function walk(dir) {
   for (const name of readdirSync(dir)) {
     const p = join(dir, name);
-    if (statSync(p).isDirectory()) walk(p);
+    if (statSync(p).isDirectory()) { if (!offHost(p.split('\\').join('/'))) walk(p); continue; }
     else files.push([p.split('\\').join('/'), statSync(p).size]);
   }
 })('LESSONS');
