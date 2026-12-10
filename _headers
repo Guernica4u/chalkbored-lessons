@@ -30,3 +30,5 @@
   Cache-Control: public, max-age=86400
 /*.swf
   Cache-Control: public, max-age=86400
+/*
+  Access-Control-Allow-Origin: *

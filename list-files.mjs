@@ -20,6 +20,8 @@ console.log(`files.json: ${files.length} files, ${(files.reduce((s, f) => s + f[
 const MEDIA = ['png', 'jpg', 'jpeg', 'gif', 'webp', 'svg', 'ico', 'mp3', 'ogg', 'wav', 'm4a', 'woff', 'woff2', 'ttf', 'otf', 'swf'];
 const lines = [];
 for (const ext of MEDIA) lines.push(`/*.${ext}`, '  Cache-Control: public, max-age=86400');
+// every lesson file may be read from other pages: the connection check on the main site reads ping.txt and two lesson pages
+lines.push('/*', '  Access-Control-Allow-Origin: *');
 writeFileSync('_headers', lines.join('\n') + '\n');
 
 // packed.json: packed Unity files (gzip, or Unity's brotli). worker.js sends them as they are,
