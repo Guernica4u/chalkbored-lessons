@@ -7,6 +7,3 @@ list-files.mjs
 worker.js
 packed.json
 tools
-# parked for a test (2026-12-09): the Unit lessons are not uploaded, so the host answers 404 for them.
-# The files stay here. To bring a batch back, add lines like !LESSONS/Unit-001/ below, then deploy.
-LESSONS/Unit-*/
