@@ -1,6 +1,6 @@
 {
-    "short_name": "Fruit Ninja",
-    "name": "Fruit Ninja",
+    "short_name": "Fruit Slicing",
+    "name": "Fruit Slicing",
     "start_url": "./index.html",
     "background_color": "#e6e6e6",
     "display": "fullscreen",
