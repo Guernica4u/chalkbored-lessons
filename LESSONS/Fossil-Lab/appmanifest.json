@@ -1,7 +1,7 @@
 {
-	"name": "Chrome Dino",
-	"short_name": "Chrome Dino",
-	"description": "An offline game from Google Chrome",
+	"name": "Fossil Lab",
+	"short_name": "Fossil Lab",
+	"description": "",
 	"version": "1.5",
 	"start_url": "index.html",
 	"display": "fullscreen",
