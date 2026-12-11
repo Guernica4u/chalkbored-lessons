@@ -1,0 +1,1 @@
+Fancade web player files from play.fancade.com/webapp/ (app version 192, copied 2026-12-11) with game id 5F084A0BCE06B710 as level.bin; local.js stands in for Firebase and ads, and source_min_stripped.js has 4 small edits (file paths, share button, bug-report text, image probe). To refresh: copy the webapp files again and redo those edits.
