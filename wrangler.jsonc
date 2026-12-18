@@ -10,8 +10,10 @@
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
-    "run_worker_first": ["/*.unityweb", "/*.br", "/*.gz"]
+    "run_worker_first": ["/*.unityweb", "/*.br", "/*.gz", "/LESSONS/Module-*"]
   },
+  // LESSONS/Module-* folders are stored on chalkbored-lessons-2 (this Worker is near the 20,000-file limit)
+  "services": [{ "binding": "MORE", "service": "chalkbored-lessons-2" }],
   "routes": [
     { "pattern": "lessons.chalkbored.win", "custom_domain": true },
     { "pattern": "games.chalkbored.win", "custom_domain": true }
